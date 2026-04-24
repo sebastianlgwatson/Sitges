@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitges Trip</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;
+  --surface:#111827;
+  --surface2:#1a2235;
+  --border:#1e2d45;
+  --border2:#2a3f5f;
+  --text:#f0f4ff;
+  --text2:#8fa0c0;
+  --text3:#4a5a78;
+}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:1rem;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:1rem 0}
+
+/* Hero */
+.hero{border-radius:20px;padding:2.25rem;margin-bottom:1.5rem;position:relative;overflow:hidden;border:0.5px solid #2a3f5f;background:linear-gradient(135deg,#0d1b35 0%,#1a1035 40%,#0d2530 100%)}
+.hero-glow1{position:absolute;top:-60px;right:-40px;width:280px;height:280px;background:radial-gradient(circle,#ff6b2b33 0%,transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-50px;left:-20px;width:220px;height:220px;background:radial-gradient(circle,#f7c94833 0%,transparent 65%);pointer-events:none}
+.hero-glow3{position:absolute;top:40%;right:30%;width:160px;height:160px;background:radial-gradient(circle,#38bdf822 0%,transparent 65%);pointer-events:none}
+.trip-emoji{font-size:32px;margin-bottom:8px}
+.trip-title{font-size:30px;font-weight:800;background:linear-gradient(90deg,#ff6b2b,#f7c948,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:4px}
+.trip-sub{font-size:13px;color:var(--text2);letter-spacing:.02em}
+.stats{display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap}
+.stat{background:#ffffff08;border:0.5px solid #2a3f5f;border-radius:12px;padding:10px 18px;text-align:center;flex:1;min-width:80px}
+.stat-n{font-size:22px;font-weight:700;color:var(--text)}
+.stat-l{font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.07em}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:99px;border:0.5px solid var(--border2);font-size:13px;cursor:pointer;background:var(--surface);color:var(--text2);transition:all .2s;font-weight:500}
+.tab:hover{border-color:#f7c948;color:var(--text)}
+.tab.active{background:linear-gradient(135deg,#ff6b2b,#f7c948);color:#0a0e1a;border-color:transparent;font-weight:700}
+
+/* Day header */
+.day-header{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;padding-left:4px}
+
+/* Cards */
+.timeline{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;transition:all .2s}
+.card:hover{border-color:var(--border2);background:var(--surface2)}
+.time-col{min-width:58px;text-align:right;padding-top:3px}
+.time{font-size:12px;color:var(--text3);font-weight:700;font-variant-numeric:tabular-nums}
+.dot-line{display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.line{width:1.5px;flex:1;min-height:30px;background:var(--border);margin-top:4px}
+.card-body{flex:1;min-width:0}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.card-title{font-size:15px;font-weight:600;color:var(--text)}
+.badge{font-size:11px;padding:2px 9px;border-radius:99px;font-weight:700;letter-spacing:.02em}
+.booked{font-size:11px;padding:2px 9px;border-radius:99px;background:#10b98133;color:#10b981;font-weight:700;border:0.5px solid #10b98155}
+.tbd{font-size:11px;padding:2px 9px;border-radius:99px;background:#f7c94833;color:#f7c948;font-weight:700;border:0.5px solid #f7c94855}
+.card-loc{font-size:12px;color:var(--text3);margin-bottom:5px}
+.card-desc{font-size:13px;color:var(--text2);line-height:1.55}
+.card-links{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.link-btn{font-size:11px;padding:4px 12px;border-radius:99px;border:0.5px solid var(--border2);color:#38bdf8;text-decoration:none;background:#38bdf811;display:inline-flex;align-items:center;gap:4px;transition:all .15s;font-weight:600}
+.link-btn:hover{background:#38bdf833;border-color:#38bdf8}
+.link-btn.map{color:#f7c948;background:#f7c94811;}
+.link-btn.map:hover{background:#f7c94833;border-color:#f7c948}
+.people{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.person{font-size:11px;padding:3px 10px;border-radius:99px;background:#ff6b2b22;color:#ff8c55;border:0.5px solid #ff6b2b44;font-weight:600}
+.votes{display:flex;align-items:center;gap:8px;margin-top:10px}
+.vote-btn{background:none;border:0.5px solid var(--border);border-radius:99px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--text3);transition:all .15s;font-weight:500}
+.vote-btn:hover{border-color:var(--border2);color:var(--text2)}
+.vote-btn.up.active{background:#10b98122;color:#10b981;border-color:#10b98144}
+.vote-btn.down.active{background:#ef444422;color:#ef4444;border-color:#ef444444}
+
+/* Add bar */
+.add-bar{margin-top:1.5rem;display:flex;gap:8px;flex-wrap:wrap}
+.add-bar input,.add-bar select{flex:1;min-width:120px;font-size:13px;padding:8px 12px;border:0.5px solid var(--border2);border-radius:10px;background:var(--surface);color:var(--text)}
+.add-bar input::placeholder{color:var(--text3)}
+.add-bar button{white-space:nowrap;font-size:13px;padding:0 18px;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(135deg,#ff6b2b,#f7c948);color:#0a0e1a;height:38px;font-weight:700;transition:opacity .15s}
+.add-bar button:hover{opacity:.85}
+.empty{text-align:center;padding:3rem;color:var(--text3);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-glow3"></div>
+  <div class="trip-emoji">🌊</div>
+  <div class="trip-title">Sitges, Spain</div>
+  <div class="trip-sub">Thursday – Monday &nbsp;·&nbsp; Villa holiday &nbsp;·&nbsp; Sun, sea & parties</div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="s-acts">0</div><div class="stat-l">Activities</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Days</div></div>
+    <div class="stat"><div class="stat-n" id="s-votes">0</div><div class="stat-l">Upvotes</div></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="day-view"></div>
+
+<div class="add-bar">
+  <input id="new-title" placeholder="Add an activity..." />
+  <input id="new-loc" placeholder="Location" style="flex:0.7" />
+  <input id="new-time" type="time" style="flex:0.4" value="10:00" />
+  <select id="new-cat" style="flex:0.5">
+    <option value="food">Food & Drink</option>
+    <option value="beach">Beach</option>
+    <option value="nightlife">Nightlife</option>
+    <option value="activity">Activity</option>
+    <option value="chill">Chill</option>
+    <option value="transport">Travel</option>
+  </select>
+  <select id="new-day" style="flex:0.4">
+    <option value="0">Thu</option><option value="1">Fri</option>
+    <option value="2">Sat</option><option value="3">Sun</option>
+    <option value="4">Mon</option>
+  </select>
+  <button onclick="addActivity()">+ Add</button>
+</div>
+</div>
+
+<script>
+const CAT={
+  food:{bg:'#f7c94822',c:'#f7c948',label:'Food & Drink',dot:'#f7c948'},
+  beach:{bg:'#38bdf822',c:'#38bdf8',label:'Beach',dot:'#38bdf8'},
+  nightlife:{bg:'#ff6b2b22',c:'#ff8c55',label:'Nightlife',dot:'#ff6b2b'},
+  activity:{bg:'#a78bfa22',c:'#a78bfa',label:'Activity',dot:'#a78bfa'},
+  chill:{bg:'#10b98122',c:'#10b981',label:'Chill',dot:'#10b981'},
+  transport:{bg:'#8fa0c022',c:'#8fa0c0',label:'Travel',dot:'#8fa0c0'},
+};
+const DAYS=['Thu — Arrival','Fri — First Full Day','Sat — Beach & Party','Sun — Coastal Walk','Mon — Farewell'];
+const gmap=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+', Sitges, Spain')}`;
+
+let data=[
+  // DAY 0 — Thursday (Arrival)
+  {d:0,t:'09:00',title:'Travel to Sitges',loc:'Barcelona–Sitges (40 min by train)',desc:'Catch the R2 Sud from Barcelona Sants or Passeig de Gràcia towards Sant Vicenç de Calders. Get off at Sitges.',cat:'transport',booked:false,tbd:false,people:[],
+   website:'https://www.renfe.com',map:'https://www.google.com/maps/search/?api=1&query=Sitges+train+station'},
+  {d:0,t:'16:30',title:'Getting settled at the villa',loc:'The Villa, Sitges',desc:'Drop bags, claim rooms, explore the villa. Grocery run to stock up on essentials — wine, snacks, breakfast bits.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:0,t:'20:00',title:'Room claiming — first come first served!',loc:'The Villa',desc:'Jess, Rachel, Mark and Seb — get your claims in early!',cat:'chill',booked:false,tbd:false,people:['Jess','Rachel','Mark','Seb'],website:null,map:null},
+  {d:0,t:'22:00',title:'Drinks at Plaça Indústria',loc:'Plaça Indústria, Sitges',desc:"The beating heart of Sitges nightlife — terraces packed with people, cocktails flowing. Parrots Bar is the classic starting point. Central Bar Cafe (open till 3am) is great for gin & cocktails.",cat:'nightlife',booked:false,tbd:false,people:[],
+   website:'http://www.centralsitges.com',map:'https://www.google.com/maps/search/?api=1&query=Placa+Industria+Sitges'},
+
+  // DAY 1 — Friday
+  {d:1,t:'09:00',title:'Breakfast & chilling at the villa',loc:'The Villa',desc:'Lazy morning. Coffees, pastries, recover from the night before.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:1,t:'11:00',title:'Beach or winery — TBD',loc:'Sitges',desc:'Two options: head to the beach for a morning swim, or visit one of the local Penedès wineries for a tasting. Decide on the day!',cat:'activity',booked:false,tbd:true,people:[],
+   website:null,map:gmap('Sitges beach')},
+  {d:1,t:'14:00',title:'Lunch / free time',loc:'Sitges town',desc:"Explore the old town, grab tapas, or find a terrace for a long lunch with a glass of something cold.",cat:'food',booked:false,tbd:false,people:[],website:null,map:gmap('tapas restaurant Sitges')},
+  {d:1,t:'16:00',title:'Beach or winery — TBD',loc:'Sitges',desc:'Afternoon session at the beach or winery, depending on the morning choice.',cat:'activity',booked:false,tbd:true,people:[],website:null,map:gmap('Sitges beach')},
+  {d:1,t:'19:00',title:'Chilling at the villa',loc:'The Villa',desc:'Pre-dinner golden hour. Sundowners on the terrace.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:1,t:'20:00',title:'Lara claims dinner!',loc:'Sitges',desc:'Lara has claimed dinner plans — details TBC.',cat:'food',booked:false,tbd:true,people:['Lara'],website:null,map:gmap('restaurant Sitges')},
+  {d:1,t:'22:00',title:'Drinks at Plaça Indústria',loc:'Plaça Indústria, Sitges',desc:'Back to the square for another night on the terraces. The night is young in Spain.',cat:'nightlife',booked:false,tbd:false,people:[],
+   website:'http://www.centralsitges.com',map:'https://www.google.com/maps/search/?api=1&query=Placa+Industria+Sitges'},
+
+  // DAY 2 — Saturday
+  {d:2,t:'09:00',title:'Breakfast & chilling at the villa',loc:'The Villa',desc:'Morning recovery. Strong coffees required.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:2,t:'11:00',title:'Coastal walk to Vilanova & lunch',loc:'Sitges → Vilanova i la Geltrú',desc:'Follow the GR-92 coastal path south from the Sitges seafront. About 9km, 2.5 hrs at a leisurely pace with stops. Stunning Mediterranean cliffs, hidden coves, and wild beaches. Finish with lunch in Vilanova — try the local "xatonada" salad or fresh seafood. Take the train back (20 mins).',cat:'activity',booked:false,tbd:false,people:[],
+   website:'https://visitvilanova.cat/en/the-ronda-way-from-sitges-to-vilanova/',map:'https://www.google.com/maps/dir/Sitges+train+station/Vilanova+i+la+Geltrú'},
+  {d:2,t:'17:00',title:'Chilling at the villa',loc:'The Villa',desc:'Rest up, get ready, and pregame for the big party night.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:2,t:'19:00',title:'Party at Vivero Beach Club 🎉',loc:'Av. Balmins s/n, Sitges',desc:"One of Sitges' most iconic venues — a clifftop beach club with Mediterranean views, sun loungers, cocktails, and DJ music. Sunset here is unmissable. Open till 2:30am (3am Saturdays).",cat:'nightlife',booked:false,tbd:false,people:[],
+   website:'https://elviverositges.com',map:'https://www.google.com/maps/search/?api=1&query=Vivero+Beach+Club+Sitges'},
+  {d:2,t:'22:00',title:'Drinks at Plaça Indústria',loc:'Plaça Indústria, Sitges',desc:'Round off the night back at the square. By midnight, every bar is heaving.',cat:'nightlife',booked:false,tbd:false,people:[],
+   website:'http://www.centralsitges.com',map:'https://www.google.com/maps/search/?api=1&query=Placa+Industria+Sitges'},
+
+  // DAY 3 — Sunday
+  {d:3,t:'09:00',title:'Breakfast & chilling at the villa',loc:'The Villa',desc:'Slow morning. You earned it.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:3,t:'12:00',title:'Beach & picnic',loc:'Sitges beach',desc:"Pack a picnic and head to the beach. Platja de la Bassa Rodona is Sitges' most famous stretch. Bring snacks, cold drinks, and the speakers.",cat:'beach',booked:false,tbd:false,people:[],
+   website:null,map:'https://www.google.com/maps/search/?api=1&query=Platja+Bassa+Rodona+Sitges'},
+  {d:3,t:'17:00',title:'Free time',loc:'Sitges',desc:'Explore the old town, browse shops, or grab ice cream on the seafront promenade.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:gmap('old town')},
+  {d:3,t:'20:00',title:'Dinner / free',loc:'Sitges',desc:'Final group dinner — pick a restaurant or cook at the villa.',cat:'food',booked:false,tbd:false,people:[],website:null,map:gmap('restaurant')},
+  {d:3,t:'22:00',title:'Drinks at Plaça Indústria',loc:'Plaça Indústria, Sitges',desc:'One last night on the square. Make it count.',cat:'nightlife',booked:false,tbd:false,people:[],
+   website:'http://www.centralsitges.com',map:'https://www.google.com/maps/search/?api=1&query=Placa+Industria+Sitges'},
+
+  // DAY 4 — Monday
+  {d:4,t:'09:00',title:'Breakfast & chilling at the villa',loc:'The Villa',desc:'Last morning. Pack up, say goodbye to the villa.',cat:'chill',booked:false,tbd:false,people:[],website:null,map:null},
+  {d:4,t:'11:00',title:'Travel home',loc:'Sitges → Barcelona',desc:'Head to Sitges train station for the 40-min ride back to Barcelona.',cat:'transport',booked:false,tbd:false,people:[],
+   website:'https://www.renfe.com',map:'https://www.google.com/maps/search/?api=1&query=Sitges+train+station'},
+  {d:4,t:'17:30',title:'Camino (Seb)',loc:'TBC',desc:'Seb has something on at 17:30.',cat:'activity',booked:false,tbd:true,people:['Seb'],website:null,map:null},
+];
+
+let activeDay=0,votes={};
+try{const v=localStorage.getItem('sitges_votes');if(v)votes=JSON.parse(v)}catch(e){}
+try{const d=localStorage.getItem('sitges_data');if(d)data=JSON.parse(d)}catch(e){}
+
+function save(){try{localStorage.setItem('sitges_votes',JSON.stringify(votes));localStorage.setItem('sitges_data',JSON.stringify(data))}catch(e){}}
+function countUp(){return Object.values(votes).filter(v=>v==='up').length}
+function renderStats(){document.getElementById('s-acts').textContent=data.length;document.getElementById('s-votes').textContent=countUp()}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=DAYS.map((d,i)=>`<button class="tab${i===activeDay?' active':''}" onclick="setDay(${i})">${d.split('—')[0].trim()}</button>`).join('');
+}
+function setDay(i){activeDay=i;renderTabs();renderDay()}
+
+function makeLinks(a){
+  let h='';
+  if(a.website)h+=`<a class="link-btn" href="${a.website}" target="_blank">&#x1F517; Website</a>`;
+  if(a.map)h+=`<a class="link-btn map" href="${a.map}" target="_blank">&#x1F4CD; Map</a>`;
+  return h?`<div class="card-links">${h}</div>`:'';
+}
+
+function renderDay(){
+  const el=document.getElementById('day-view');
+  const items=data.map((a,i)=>({...a,idx:i})).filter(a=>a.d===activeDay).sort((a,b)=>a.t.localeCompare(b.t));
+  if(!items.length){el.innerHTML='<div class="empty">No activities yet — add one below.</div>';return}
+  const dayName=DAYS[activeDay];
+  el.innerHTML=`<div class="day-header">${dayName} &mdash; ${items.length} activit${items.length===1?'y':'ies'}</div>
+  <div class="timeline">${items.map((a,ii)=>{
+    const cc=CAT[a.cat]||CAT.food;
+    const v=votes[a.idx];
+    return`<div class="card">
+      <div class="time-col"><span class="time">${a.t}</span></div>
+      <div class="dot-line"><div class="dot" style="background:${cc.dot};box-shadow:0 0 6px ${cc.dot}88"></div>${ii<items.length-1?'<div class="line"></div>':''}</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">${a.title}</span>
+          <span class="badge" style="background:${cc.bg};color:${cc.c}">${cc.label}</span>
+          ${a.booked?'<span class="booked">✓ Booked</span>':''}
+          ${a.tbd?'<span class="tbd">TBD</span>':''}
+        </div>
+        ${a.loc?`<div class="card-loc">📍 ${a.loc}</div>`:''}
+        ${a.desc?`<div class="card-desc">${a.desc}</div>`:''}
+        ${makeLinks(a)}
+        ${a.people&&a.people.length?`<div class="people">${a.people.map(p=>`<span class="person">${p}</span>`).join('')}</div>`:''}
+        <div class="votes">
+          <button class="vote-btn up${v==='up'?' active':''}" onclick="vote(${a.idx},'up')">✓ Like</button>
+          <button class="vote-btn down${v==='dn'?' active':''}" onclick="vote(${a.idx},'dn')">✕ Pass</button>
+          <button class="vote-btn" onclick="removeAct(${a.idx})" style="margin-left:auto;color:#ef444488;border-color:#ef444433">Remove</button>
+        </div>
+      </div>
+    </div>`}).join('')}</div>`;
+}
+function vote(idx,type){if(votes[idx]===type)delete votes[idx];else votes[idx]=type;save();renderDay();renderStats()}
+function removeAct(idx){
+  data.splice(idx,1);
+  const nv={};Object.keys(votes).forEach(k=>{const n=parseInt(k);if(n<idx)nv[n]=votes[k];else if(n>idx)nv[n-1]=votes[k]});
+  votes=nv;save();renderDay();renderStats();
+}
+function addActivity(){
+  const title=document.getElementById('new-title').value.trim();
+  if(!title)return;
+  data.push({d:parseInt(document.getElementById('new-day').value),t:document.getElementById('new-time').value,title,loc:document.getElementById('new-loc').value.trim()||'Sitges',desc:'',cat:document.getElementById('new-cat').value,booked:false,tbd:false,people:[],website:null,map:null});
+  document.getElementById('new-title').value='';document.getElementById('new-loc').value='';
+  save();if(activeDay===parseInt(document.getElementById('new-day').value))renderDay();renderStats();
+}
+renderTabs();renderDay();renderStats();
+</script>
+</body>
+</html>
